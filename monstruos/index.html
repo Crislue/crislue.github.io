@@ -658,15 +658,16 @@ const Sonido = (() => {
   const SALIDA = android ? [TIENDA.android, 'en Google Play'] : manzana || !TIENDA.android ? [TIENDA.iphone, 'en la App Store'] : ['descarga/', 'para iPhone y Android'];
 
   function lleva(boton) {
-    boton.hidden = !SALIDA[0];
-    if (SALIDA[0]) Object.assign(boton, { href: SALIDA[0], target: window.self === window.top ? '_self' : '_blank' });
+    boton.hidden = !SALIDA[0] && !window.SALE;
+    if (window.SALE) boton.onclick = (e) => { e.preventDefault(); window.SALE(); };  // dentro de un anuncio, la tienda la abre la red (armar.py, REDES)
+    else if (SALIDA[0]) Object.assign(boton, { href: SALIDA[0], target: window.self === window.top ? '_self' : '_blank' });
   }
 
   function cierra() {
     lleva($('jugar'));
-    $('nota').hidden = !SALIDA[0];
+    $('nota').hidden = !SALIDA[0] || Boolean(window.SALE);
     $('nota').textContent = 'Descarga oficial ' + SALIDA[1];
-    $('placa').hidden = Boolean(TIENDA.android) || manzana;
+    $('placa').hidden = Boolean(TIENDA.android || window.SALE) || manzana;
     $('cierre').hidden = false;
   }
 
@@ -1049,7 +1050,7 @@ const Sonido = (() => {
     const v = mon ? mon.map((m) => lugarV(m.y)) : [], vc = mon ? cajas.map((c) => lugarV(c.y)) : [], nuevo = !fondo;
     mide(lienzo);
     [fondo, cerca] = [pintaFondo(IM), pintaCerca()];
-    if (nuevo) Cine.alAcabar(prende);
+    if (nuevo) return Cine.alAcabar(prende);  // si la intro ya acabó, el juego empieza aquí mismo, ya medido: no hay nada que reacomodar
     if (!mon) return;
     mon.forEach((m, i) => { Object.assign(m, { y: lugarY(v[i]), meta: null }); encierra(m); });
     cajas.forEach((c, i) => { c.y = lugarY(vc[i]); });
