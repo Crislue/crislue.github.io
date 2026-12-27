@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descarga Monstruos Millonarios</title>
+<script>
+  /* Cada celular, directo a su tienda. Esta página sólo se ve en la computadora o si el celular no deja brincar. */
+  (() => {
+    const TIENDA = {"iphone": "https://apps.apple.com/app/id6851689949", "android": ""}, ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(TIENDA.iphone);
+    else if (/Android/i.test(ua)) location.replace(TIENDA.android || '../');  // mientras no sale en Google Play, que juegue la probadita
+  })();
+</script>
+<meta name="description" content="La descarga oficial de Monstruos Millonarios.">
+<meta name="theme-color" content="#55BEF6">
+<link rel="canonical" href="https://crislue.github.io/monstruos/descarga/">
+<link rel="icon" href="../icono.png">
+<link rel="apple-touch-icon" href="../icono.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monstruos Millonarios">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://crislue.github.io/monstruos/descarga/">
+<meta property="og:title" content="¿Esto es un monstruo? ¡Ayúdalo!">
+<meta property="og:description" content="Junta dos y mira lo que sale. Se juega aquí mismo, sin descargar nada.">
+<meta property="og:image" content="https://crislue.github.io/monstruos/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Don Grumo le pica el cachete a un monstruito que llora">
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../fredoka.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px; background: linear-gradient(#55BEF6, #CDEBFB 66%, #B2E974 66%, #55B987); font: 700 18px/1.25 Fredoka, "Arial Rounded MT Bold", sans-serif; }
+main { display: grid; gap: 26px; justify-items: center; }
+img { display: block; max-width: 100%; height: auto; }
+#marca { --logo: min(80vw, 430px); display: grid; justify-items: center; }
+#logo { width: var(--logo); z-index: 1; }
+#pronto { width: calc(var(--logo) * .59); margin-top: calc(var(--logo) * -.095); }  /* cuelga del listón, como en el juego */
+#gigante { position: relative; width: min(62vw, 300px); }
+#gigante::before { content: ""; position: absolute; inset: auto 6% -4%; height: 13%; background: radial-gradient(closest-side, rgba(24, 74, 40, .55), transparent); }
+#gigante img { position: relative; width: 100%; }
+#tiendas { display: grid; gap: 22px; justify-items: center; }
+#tiendas a { display: grid; gap: 8px; justify-items: center; color: #FFF; text-decoration: none; text-shadow: 0 0 4px #24123F, 0 0 4px #24123F, 0 2px 0 #24123F; }
+#tiendas a img { width: min(80vw, 380px); filter: drop-shadow(0 5px 0 rgba(22, 8, 46, .55)); transition: translate .08s, filter .08s; }
+#tiendas a:hover img { filter: drop-shadow(0 5px 0 rgba(22, 8, 46, .55)) brightness(1.07); }
+#tiendas a:active img { translate: 0 5px; filter: drop-shadow(0 0 0 rgba(22, 8, 46, .55)); }
+#tiendas a:focus-visible { outline: 4px solid #24123F; outline-offset: 6px; border-radius: 24px; }
+@media (min-width: 800px) {
+  main { grid-template-columns: auto auto; column-gap: clamp(30px, 6vw, 100px); align-items: center; }
+  #gigante { grid-area: 1 / 1 / 3 / 2; width: min(40vw, 62vh); }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="marca"><img id="logo" src="../logo.webp" alt="Monstruos Millonarios"><img id="pronto" src="../pronto_android.webp" alt="Muy pronto en Android"></div>
+  <div id="gigante"><img src="../gigante.webp" alt=""></div>
+  <div id="tiendas"><a href="https://apps.apple.com/app/id6851689949"><img src="../juega_gratis.webp" alt="Juega gratis"><span>Descarga oficial en la App Store</span></a></div>
+</main>
+</body>
+</html>
